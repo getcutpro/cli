@@ -10,7 +10,7 @@ import { parseArgs, promisify, type ParseArgsConfig } from "node:util";
 import { COMMANDS, type Command, type Field } from "./commands.js";
 import { CutPro, CutProError, type CreateVideoUploadResult, type StreamChatCompletionEvent } from "@cutpro/sdk";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const KEYS_URL = "https://cut.pro/studio/me/api-keys";
 const KEY_FILE = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "cutpro", "key");
 const PARALLEL_PARTS = 4;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-31)
+
+- The CLI is now on npm as `@cutpro/cli`: run it with `npx @cutpro/cli help`, or install the `cutpro` command with `npm install -g @cutpro/cli` (Node.js 20.3 or newer).
+- Breaking: releases no longer include `cutpro.tgz`, so installing from that download URL stops working. Use `npm install -g @cutpro/cli` instead.
+- On systems without a standalone build, such as Alpine, the macOS and Linux installer now points you to the npm package.
+
 ## 0.1.0 (2026-12-31)
 
 - First release of `cutpro`, the Cut.Pro command line: every API route is a command (over 200), with `help` for each, JSON answers, and distinct exit codes for API or network failures and for wrong usage.

@@ -14,17 +14,17 @@ main() {
 	case "$system" in
 	Linux) system=linux ;;
 	Darwin) system=darwin ;;
-	*) fail "No build for $system. With Node.js: npm install -g https://github.com/getcutpro/cli/releases/latest/download/cutpro.tgz" ;;
+	*) fail "No build for $system. With Node.js: npm install -g @cutpro/cli" ;;
 	esac
 	case "$machine" in
 	x86_64 | amd64) machine=x64 ;;
 	arm64 | aarch64) machine=arm64 ;;
-	*) fail "No build for $machine. With Node.js: npm install -g https://github.com/getcutpro/cli/releases/latest/download/cutpro.tgz" ;;
+	*) fail "No build for $machine. With Node.js: npm install -g @cutpro/cli" ;;
 	esac
 	# A shell translated by Rosetta says it runs on Intel.
 	if [ "$system" = darwin ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || true)" = 1 ]; then machine=arm64; fi
 	if [ "$system" = linux ] && ls /lib/ld-musl-* >/dev/null 2>&1; then
-		fail "No build for Alpine. With Node.js: npm install -g https://github.com/getcutpro/cli/releases/latest/download/cutpro.tgz"
+		fail "No build for Alpine. With Node.js: npm install -g @cutpro/cli"
 	fi
 
 	releases=https://github.com/getcutpro/cli/releases

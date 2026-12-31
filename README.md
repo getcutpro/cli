@@ -1,5 +1,6 @@
 # Cut.Pro CLI
 
+[![npm](https://img.shields.io/npm/v/@cutpro/cli?style=flat-square&color=7C3AED&label=npm)](https://www.npmjs.com/package/@cutpro/cli)
 [![release](https://img.shields.io/github/v/release/getcutpro/cli?style=flat-square&color=7C3AED)](https://github.com/getcutpro/cli/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7C3AED?style=flat-square)](LICENSE)
 
@@ -14,6 +15,14 @@ cutpro generate "a dog surfing at sunset" --model bytedance/seedance-2.5 --secon
 
 ## Install
 
+With Node.js 20.3 or newer, nothing to install:
+
+```bash
+npx @cutpro/cli help
+```
+
+To have the shorter `cutpro` used below, `npm install -g @cutpro/cli`, or get one file that needs no Node.js.
+
 macOS and Linux:
 
 ```bash
@@ -26,13 +35,7 @@ Windows, in PowerShell:
 irm https://raw.githubusercontent.com/getcutpro/cli/main/install.ps1 | iex
 ```
 
-One file, with nothing else to install, checked against the checksum of the release. Run the same line again to update.
-
-With Node.js 20.3 or newer, on any system:
-
-```bash
-npm install -g https://github.com/getcutpro/cli/releases/latest/download/cutpro.tgz
-```
+The download is checked against the checksum of the release. Run the same line again to update.
 
 ## Sign in
 

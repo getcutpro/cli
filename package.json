@@ -1,6 +1,6 @@
 {
 	"name": "@cutpro/cli",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Cut.Pro from the terminal: clip long videos, post to social networks and generate videos, images and voices. Every route of the API is a command",
 	"license": "MIT",
 	"author": "Cut.Pro",
@@ -32,7 +32,7 @@
 		"node": ">=20.3"
 	},
 	"bin": {
-		"cutpro": "./dist/cli.js"
+		"cutpro": "dist/cli.js"
 	},
 	"files": [
 		"dist"
