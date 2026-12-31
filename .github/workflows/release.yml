@@ -12,7 +12,8 @@ jobs:
           - { name: linux-x64, target: bun-linux-x64-baseline, os: ubuntu-latest }
           - { name: linux-arm64, target: bun-linux-arm64, os: ubuntu-24.04-arm }
           - { name: darwin-x64, target: bun-darwin-x64, os: macos-15-intel }
-          - { name: darwin-arm64, target: bun-darwin-arm64, os: macos-latest }
+          # GitHub is often out of Apple silicon machines: built and signature-checked on Intel, run by `installed` below.
+          - { name: darwin-arm64, target: bun-darwin-arm64, os: macos-15-intel }
           - { name: windows-x64, target: bun-windows-x64-baseline, os: windows-latest }
     runs-on: ${{ matrix.os }}
     defaults:
@@ -23,7 +24,10 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - run: bun install
       - run: bun run compile --target=${{ matrix.target }} --outfile cutpro
+      - if: matrix.name == 'darwin-arm64'
+        run: codesign --verify --strict cutpro && lipo -archs cutpro | grep -qx arm64
       - name: The build runs on its own system
+        if: matrix.name != 'darwin-arm64'
         run: |
           test "v$(./cutpro --version)" = "$GITHUB_REF_NAME"
           ./cutpro help | grep -q list-videos
@@ -69,3 +73,11 @@ jobs:
           else
             npm publish --provenance --access public
           fi
+  installed:
+    needs: release
+    runs-on: macos-latest
+    env:
+      CUTPRO_INSTALL: ${{ github.workspace }}/installed
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: sh install.sh && test "v$(installed/cutpro --version)" = "$GITHUB_REF_NAME"
