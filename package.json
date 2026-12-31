@@ -1,0 +1,56 @@
+{
+	"name": "@cutpro/cli",
+	"version": "0.1.0",
+	"description": "Cut.Pro from the terminal: clip long videos, post to social networks and generate videos, images and voices. Every route of the API is a command",
+	"license": "MIT",
+	"author": "Cut.Pro",
+	"homepage": "https://cut.pro/docs/en/sdks",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/getcutpro/cli.git"
+	},
+	"bugs": "https://github.com/getcutpro/cli/issues",
+	"keywords": [
+		"cli",
+		"cutpro",
+		"ai",
+		"api",
+		"terminal",
+		"video-clipping",
+		"social-media",
+		"video-generation",
+		"image-generation",
+		"text-to-speech",
+		"seedance",
+		"wan",
+		"kling",
+		"veo",
+		"nano-banana"
+	],
+	"type": "module",
+	"engines": {
+		"node": ">=20.3"
+	},
+	"bin": {
+		"cutpro": "./dist/cli.js"
+	},
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "bun build src/cli.ts --outdir dist --target node --format esm --minify-syntax --minify-whitespace",
+		"compile": "bun build src/cli.ts --compile --minify --bytecode --format=esm --no-compile-autoload-dotenv --no-compile-autoload-bunfig",
+		"typecheck": "tsc --noEmit",
+		"test": "bun test",
+		"prepublishOnly": "bun run typecheck && bun test && bun run build"
+	},
+	"devDependencies": {
+		"@cutpro/sdk": "^0.6.0",
+		"@types/bun": "1.4.4",
+		"typescript": "7.0.2"
+	}
+}
